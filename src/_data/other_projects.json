@@ -2,6 +2,7 @@
   {
     "slug": "tagmagnet",
     "image": "images/projects/magnet.png",
+    "thumb": "images/thumbs/tagmagnet.jpg",
     "alt": "TagMagnet album app screens",
     "title": "TagMagnet: Personalized Album App Based on Tags",
     "role": "UI design, Interaction Design",
@@ -18,6 +19,7 @@
   {
     "slug": "canvasphere",
     "image": "images/projects/canvas.png",
+    "thumb": "images/thumbs/canvasphere.jpg",
     "alt": "CanvaSphere urban art festival key visual",
     "title": "CanvaSphere: Urban Art Festival Design",
     "role": "Interaction Design, Concept Design",
@@ -34,6 +36,7 @@
   {
     "slug": "line-following-robot",
     "image": "images/projects/car.jpg",
+    "thumb": "images/thumbs/line-following-robot.jpg",
     "alt": "Line-following robot built for the electronics course",
     "title": "Design and Construction of Line-Following Robot",
     "role": "Electrical Engineering, Product Design",
@@ -48,6 +51,7 @@
   {
     "slug": "xinya-guide-system",
     "image": "images/projects/guide.png",
+    "thumb": "images/thumbs/xinya-guide-system.jpg",
     "alt": "Redesigned wayfinding system for Xinya College",
     "title": "Redesigning the Guide System at Xinya College",
     "role": "Interaction Design",
@@ -62,6 +66,7 @@
   {
     "slug": "water-ripples",
     "image": "images/projects/wave.png",
+    "thumb": "images/thumbs/water-ripples.jpg",
     "alt": "Water Ripples wooden mechanical structure",
     "title": "Water Ripples: Pure Wooden Mechanical Structure",
     "role": "Mechanical Design",
@@ -78,6 +83,7 @@
   {
     "slug": "charm-clicker",
     "image": "images/projects/charm.png",
+    "thumb": "images/thumbs/charm-clicker.jpg",
     "alt": "Charm Clicker photo guide app key visual",
     "title": "Charm Clicker: A Photo Guide App for Girls, Designed for Boys",
     "role": "Interaction Design, Computer Engineering",

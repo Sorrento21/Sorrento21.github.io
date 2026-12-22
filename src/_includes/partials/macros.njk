@@ -7,9 +7,18 @@
    the block right after it is that command's output.
    --------------------------------------------------------------------------- #}
 
-{# A shell prompt line. `note` renders as a dimmed trailing comment. #}
-{% macro cmd(command, note) %}
+{# A shell prompt line. `note` renders as a dimmed trailing comment. With `title`
+   the prompt becomes a section head: a ruled, full-size heading with the prompt
+   line under it as its subtitle, so sections are findable when skimming. #}
+{% macro cmd(command, note, title) %}
+            {%- if title %}
+            <div class="shead" data-rv>
+                <h2><span class="ty" style="--n:{{ title | length }}">{{ title }}</span></h2>
+            {%- endif %}
             <div class="line"><span class="pr"></span><span class="cmd">{{ command | safe }}{% if note %} <span class="note"># {{ note }}</span>{% endif %}</span></div>
+            {%- if title %}
+            </div>
+            {%- endif %}
 {% endmacro %}
 
 {# The publication browser: a selectable list on the left, a live figure preview
@@ -27,8 +36,11 @@
                          {#- An entry with no figure must carry an empty data-img, not "/", or the
                              stage below tries to load the site root as an image instead of showing
                              the "no figure attached" state. #}
-                         data-img="{% if p.image %}/{{ p.image }}{% endif %}"
+                         data-img="{% if p.image %}/{{ p.thumb or p.image }}{% endif %}"
+                         data-orig="{% if p.image %}/{{ p.image }}{% endif %}"
                          data-title="{{ p.title }}"
+                         data-abs="{{ (p.abstract | stripTags | truncate(420)) if p.abstract else ('Abstract not available yet — ' + (p.status or 'in preparation') | lower + '.') }}"
+                         data-href="/papers/{{ p.slug }}.html"
                          data-au="{{ au }}"
                          data-venue="{{ ven }}"
                          data-tone="{{ ven | venueTone }}"
@@ -51,16 +63,19 @@
                 <div class="pv">
                     <div class="stage{% if not first.image %} empty{% endif %}" data-stage>
                         <button class="expand" type="button" data-full="/{{ first.image }}" data-cap="{{ first.title }}"{% if not first.image %} hidden{% endif %}>⤢ full size</button>
-                        <img alt="{{ first.title }}" data-slot="0"{% if first.image %} src="/{{ first.image }}" class="on"{% endif %}><img alt="" data-slot="1">
+                        <img alt="{{ first.title }}" data-slot="0"{% if first.image %} src="/{{ first.thumb or first.image }}" class="on"{% endif %}><img alt="" data-slot="1">
                         <span class="nofig"{% if first.image %} hidden{% endif %}>no figure attached</span>
                     </div>
+                    {#- The title is already on the selected row, so the caption leads with
+                        venue and links, then authors and an abstract excerpt instead. #}
                     <div class="info">
-                        <h3 data-pv-title>{{ first.title }}</h3>
-                        <p class="au" data-pv-authors>{{ first | authors | safe }}</p>
                         <div class="r">
                             <span class="vtag {{ first | venue | venueTone }}" data-pv-venue>{{ first | venue }}</span>
                             <span data-pv-links>{% for l in first.links %}{% if l.url %}{% if not loop.first %} · {% endif %}<a href="{{ l.url | link }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endif %}{% endfor %}</span>
                         </div>
+                        <p class="au" data-pv-authors>{{ first | authors | safe }}</p>
+                        <p class="abs" data-pv-abs>{{ (first.abstract | stripTags | truncate(420)) if first.abstract else 'Abstract not available yet.' }}</p>
+                        <a class="more" href="/papers/{{ first.slug }}.html" data-pv-more>read more →</a>
                     </div>
                 </div>
             </div>
@@ -84,7 +99,7 @@
                     <a class="m"{% if href %} href="{{ href }}"{% else %} href="/{{ item.image or item.img }}" data-full="/{{ item.image or item.img }}" data-cap="{{ item.title }}"{% endif %}>
                         {%- if item.flag %}<span class="flag{% if item.flagTone %} {{ item.flagTone }}{% endif %}">{{ item.flag }}</span>{% endif %}
                         <span class="zoom" aria-hidden="true">{% if href %}→{% else %}⤢{% endif %}</span>
-                        <img src="/{{ item.image or item.img }}" alt="{{ item.alt or item.title }}" loading="lazy">
+                        <img src="/{{ item.thumb or item.image or item.img }}" alt="{{ item.alt or item.title }}" loading="lazy">
                     </a>
                     <div class="c">
                         <h4>{% if href %}<a href="{{ href }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h4>

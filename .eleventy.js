@@ -86,7 +86,7 @@ module.exports = function (eleventyConfig) {
   // Colour tone for a venue: pink while it is in review / in preparation,
   // green once it is out.
   eleventyConfig.addFilter("venueTone", (v) =>
-    /submit|review|in prep|ready to/i.test(String(v || "")) ? "c-p" : "c-g"
+    /submit|review|revision|in prep|ready to/i.test(String(v || "")) ? "c-p" : "c-g"
   );
 
   // First four-digit year found in a string ("" if none).

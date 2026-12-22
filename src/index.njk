@@ -33,83 +33,66 @@ description: "Jiacheng Liu (刘佳成) — Ph.D. student at the SciFi Lab, Corne
                 </div>
             </div>
 
-{{ cmd("tail -n " + (updates | length | string) + " updates.log") }}
+{{ cmd("tail -n " + (updates | length | string) + " updates.log", "", "Updates") }}
             <ul class="out log" data-rv>
                 {%- for u in updates %}{{ logLine(u) }}{%- endfor %}
             </ul>
 
-{{ cmd("cat research_question.md") }}
+{{ cmd("cat research_question.md", "", "Research Question") }}
             <div class="out two-col" data-rv>
                 <p class="stmt">How can we integrate <b>AI with sensing systems</b> to develop early-detection systems and assistive devices for everyday use, providing <b>unobtrusive and seamless</b> health support for individuals with diverse health conditions?</p>
                 <img class="fig" src="/images/research_interests.png" alt="Research interests: wearable sensing and ubiquitous computing, human-centered AI, accessible interaction and health applications"
                      data-full="/images/research_interests.png" data-cap="Research interests">
             </div>
 
-{{ cmd("open publications/ --preview") }}
+{{ cmd("open publications/ --preview", "", "Publications") }}
             <div class="out" data-rv>
                 <p class="hint">{{ research | length }} items · <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>j</kbd> / <kbd>k</kbd> to browse · click a row to open the paper · * indicates co-first author</p>
                 {{ pubBrowser(research) }}
                 <p class="hint" style="padding:12px 0 0"><a class="link" href="/publications.html">→ full publication list, by year</a></p>
             </div>
 
-{{ cmd("cat service.log", "reviewing and programme committees") }}
-            <div class="out" data-rv>
-                <ul class="svc">
-                    {%- for s in service %}
-                    <li>
-                        <span class="role">{{ s.role }}</span>
-                        <span class="svc-body">
-                            <span class="venue"{% if s.full %} title="{{ s.full }}"{% endif %}>{{ s.venue }}</span>
-                            <span class="years">· {{ s.years | join(", ") }}</span>
-                            {%- if s.note %} <span class="note">{{ s.note }}</span>{% endif %}
-                        </span>
+{#- Service, teaching and honours share one record anatomy: a tag line (label in
+    the section colour, date on the right), the title, then a dim detail line.
+    Only the label colour tells the sections apart. #}
+{%- macro rec(label, title, sub, date, tone, tip) %}
+                    <li class="rec">
+                        <span class="lb {{ tone }}">{{ label }}</span>
+                        <span class="dt">{{ date }}</span>
+                        <span class="tt"{% if tip %} title="{{ tip }}"{% endif %}>{{ title }}</span>
+                        {%- if sub %}<span class="sb">{{ sub }}</span>{% endif %}
                     </li>
-                    {%- endfor %}
+{%- endmacro %}
+
+{{ cmd("cat service.log", "reviewing and programme committees", "Service") }}
+            <div class="out" data-rv>
+                <ul class="recs">
+                    {%- for s in service %}{{ rec(s.role, s.venue, s.full, s.years | join(", "), "c-g") }}{%- endfor %}
                 </ul>
             </div>
 
-{{ cmd("cat teaching.log", "courses I have assisted") }}
+{{ cmd("cat teaching.log", "courses I have assisted", "Teaching") }}
             <div class="out" data-rv>
-                <ul class="tch">
-                    {%- for t in teaching %}
-                    <li>
-                        <span class="code">{{ t.code }}</span>
-                        <span class="t">{{ t.title }}</span>
-                        <span class="when">{{ t.term }}</span>
-                        <span class="by">{{ t.role }} · Instructor: {{ t.instructor }}</span>
-                    </li>
-                    {%- endfor %}
+                <ul class="recs">
+                    {%- for t in teaching %}{{ rec(t.code, t.title, t.role + " · Instructor: " + t.instructor, t.term, "c-c") }}{%- endfor %}
                 </ul>
             </div>
 
-{{ cmd("cat honors.log", "awards and research funding") }}
+{{ cmd("cat honors.log", "awards and research funding", "Honors & Funding") }}
             <div class="out" data-rv>
-                <div class="hon">
-                    {%- for g in honors %}
-                    <div class="grp">
-                        <h3>{{ g.group }}/</h3>
-                        <ul>
-                            {%- for h in g.items %}
-                            <li>
-                                <span class="t">{{ h.title }}</span>
-                                <span class="when">{{ h.date }}</span>
-                                {%- if h.note %}<span class="n">{{ h.note }}</span>{% endif %}
-                            </li>
-                            {%- endfor %}
-                        </ul>
-                    </div>
-                    {%- endfor %}
-                </div>
+                <ul class="recs">
+                    {%- for g in honors %}{%- for h in g.items %}{{ rec(("grant" if g.group == "grants" else "award"), h.title, h.note, h.date, "c-a") }}{%- endfor %}{%- endfor %}
+                </ul>
             </div>
 
-{{ cmd("ls projects/ --thumbnails") }}
+{{ cmd("ls projects/ --thumbnails", "", "Projects") }}
             <div class="out" data-rv id="projects">
                 <div class="tiles">
                     {%- for p in other_projects %}{{ tile(p, "", "/projects/" + p.slug + ".html") }}{%- endfor %}
                 </div>
             </div>
 
-{{ cmd("open gallery/", "painting, ink, design") }}
+{{ cmd("open gallery/", "painting, ink, design", "Gallery") }}
             <div class="out" data-rv>
                 <div class="tiles">
                     {%- for item in gallery | galleryImages(6) %}{{ tile(item, "tall") }}{%- endfor %}

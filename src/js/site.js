@@ -249,7 +249,8 @@
     var imgs = stage.querySelectorAll("img");
     var nofig = stage.querySelector(".nofig");
     var expand = stage.querySelector(".expand");
-    var elTitle = browser.querySelector("[data-pv-title]");
+    var elAbs = browser.querySelector("[data-pv-abs]");
+    var elMore = browser.querySelector("[data-pv-more]");
     var elAuthors = browser.querySelector("[data-pv-authors]");
     var elVenue = browser.querySelector("[data-pv-venue]");
     var elLinks = browser.querySelector("[data-pv-links]");
@@ -285,7 +286,7 @@
         if (nofig) nofig.hidden = true;
         if (expand) {
           expand.hidden = false;
-          expand.setAttribute("data-full", src);
+          expand.setAttribute("data-full", row.getAttribute("data-orig") || src);
           expand.setAttribute("data-cap", row.getAttribute("data-title") || "");
         }
       } else {
@@ -296,7 +297,8 @@
         if (expand) expand.hidden = true;
       }
 
-      elTitle.textContent = row.getAttribute("data-title") || "";
+      if (elAbs) elAbs.textContent = row.getAttribute("data-abs") || "";
+      if (elMore) elMore.setAttribute("href", row.getAttribute("data-href") || row.getAttribute("href"));
       elAuthors.innerHTML = row.getAttribute("data-au") || "";
       elVenue.textContent = row.getAttribute("data-venue") || "";
       elVenue.className = "vtag " + (row.getAttribute("data-tone") || "");
@@ -323,6 +325,15 @@
       if (e.key === "ArrowUp" || e.key === "k") { select(current - 1, true); e.preventDefault(); }
       if (e.key === "Enter") { rows[current].click(); }
     });
+
+    // Fade the list's bottom edge while there is more to scroll, so the clipped
+    // last row reads as "more below" rather than as a layout bug.
+    function edge() {
+      list.classList.toggle("more", list.scrollTop + list.clientHeight < list.scrollHeight - 4);
+    }
+    list.addEventListener("scroll", edge, { passive: true });
+    window.addEventListener("resize", edge);
+    edge();
 
     select(0);
   });

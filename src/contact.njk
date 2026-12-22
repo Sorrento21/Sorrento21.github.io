@@ -8,7 +8,7 @@ description: "Get in touch with Jiacheng Liu — Gates Hall 239, Cornell Univers
 ---
 {%- from "partials/macros.njk" import cmd %}
 
-{{ cmd("cat contact.md") }}
+{{ cmd("cat contact.md", "", "Contact") }}
             <div class="out contact-grid">
                 <div>
                     <h2 class="sec">Feel free to reach out anytime.</h2>
@@ -28,7 +28,7 @@ description: "Get in touch with Jiacheng Liu — Gates Hall 239, Cornell Univers
                 </div>
             </div>
 
-{{ cmd("mail --compose --to=" + site.email) }}
+{{ cmd("mail --compose --to=" + site.email, "", "Email") }}
             <div class="out">
                 <p class="prose"><a class="link" href="mailto:{{ site.email }}">→ start an email</a></p>
             </div>

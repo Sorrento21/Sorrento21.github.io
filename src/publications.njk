@@ -8,7 +8,7 @@ description: "Publications by Jiacheng Liu — wearable sensing, PPG authenticat
 ---
 {%- from "partials/macros.njk" import cmd %}
 
-{{ cmd("ls -l publications/ --sort=year") }}
+{{ cmd("ls -l publications/ --sort=year", "", "Publications") }}
             <div class="out">
                 <p class="hint">
                     <span class="c-g">C</span> conference · <span class="c-g">J</span> journal ·
@@ -28,7 +28,7 @@ description: "Publications by Jiacheng Liu — wearable sensing, PPG authenticat
                     <li>
                         <span class="ptag">[{{ p.tag }}]</span>
                         <a class="pthumb{% if not p.image %} empty{% endif %}" href="/papers/{{ p.slug }}.html" tabindex="-1" aria-hidden="true">
-                            {%- if p.image %}<img src="/{{ p.image }}" alt="" loading="lazy">{% else %}<span>no figure</span>{% endif %}
+                            {%- if p.image %}<img src="/{{ p.thumb or p.image }}" alt="" loading="lazy">{% else %}<span>no figure</span>{% endif %}
                         </a>
                         <div class="pbody">
                             <h3><a href="/papers/{{ p.slug }}.html">{{ p.title }}</a></h3>
@@ -51,7 +51,7 @@ description: "Publications by Jiacheng Liu — wearable sensing, PPG authenticat
                 {%- endfor %}
             </div>
 
-{{ cmd("cat citation_policy.txt") }}
+{{ cmd("cat citation_policy.txt", "", "Citation Policy") }}
             <div class="out">
                 <p class="prose">Preprints are linked where the venue allows it. If a PDF you need is missing, email me at <a href="mailto:{{ site.email }}">{{ site.email }}</a> and I will send it.</p>
             </div>
