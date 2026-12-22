@@ -47,7 +47,7 @@ description: "Jiacheng Liu (刘佳成) — Ph.D. student at the SciFi Lab, Corne
 
 {{ cmd("open publications/ --preview", "", "Publications") }}
             <div class="out" data-rv>
-                <p class="hint">{{ research | length }} items · <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>j</kbd> / <kbd>k</kbd> to browse · click a row to open the paper · * indicates co-first author</p>
+                <p class="hint">* indicates co-first author</p>
                 {{ pubBrowser(research) }}
                 <p class="hint" style="padding:12px 0 0"><a class="link" href="/publications.html">→ full publication list, by year</a></p>
             </div>
@@ -92,7 +92,7 @@ description: "Jiacheng Liu (刘佳成) — Ph.D. student at the SciFi Lab, Corne
                 </div>
             </div>
 
-{{ cmd("open gallery/", "painting, ink, design", "Gallery") }}
+{{ cmd("open about_me/", "painting, ink, design", "More About Me") }}
             <div class="out" data-rv>
                 <div class="tiles">
                     {%- for item in gallery | galleryImages(6) %}{{ tile(item, "tall") }}{%- endfor %}

@@ -13,8 +13,8 @@ description: "Publications by Jiacheng Liu — wearable sensing, PPG authenticat
                 <p class="hint">
                     <span class="c-g">C</span> conference · <span class="c-g">J</span> journal ·
                     <span class="c-g">W</span> workshop / demo · <span class="c-g">P</span> preprint
-                    &nbsp;·&nbsp; * equal contribution &nbsp;·&nbsp; click a title for the abstract and figure
-                    &nbsp;·&nbsp; full list on <a class="link" href="https://scholar.google.com/citations?user=_mc1WWgAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+                    &nbsp;·&nbsp; * equal contribution<br>
+                    full list on <a class="link" href="https://scholar.google.com/citations?user=_mc1WWgAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
                 </p>
 
                 {%- for group in research | withTags | byYear %}
@@ -49,9 +49,4 @@ description: "Publications by Jiacheng Liu — wearable sensing, PPG authenticat
                     {%- endfor %}
                 </ol>
                 {%- endfor %}
-            </div>
-
-{{ cmd("cat citation_policy.txt", "", "Citation Policy") }}
-            <div class="out">
-                <p class="prose">Preprints are linked where the venue allows it. If a PDF you need is missing, email me at <a href="mailto:{{ site.email }}">{{ site.email }}</a> and I will send it.</p>
             </div>

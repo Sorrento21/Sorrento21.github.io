@@ -66,16 +66,18 @@ function readColors(){
   themeBtn.textContent = isDark() ? '☀ light' : '☾ dark';
   needDraw = true;
 }
-/* music: a Bilibili video in Bilibili's own player, loaded by the first click, which also starts it. The page cannot
+/* music: a Bilibili video in Bilibili's own player, loaded by the first click, or by musicAuto() below, which also starts it. The page cannot
    control it afterwards (no loop); pausing is done in the player. Folding it away, or the header leaving at the grass,
    only hides it, so the song goes on. */
 const BILI_URL = 'https://player.bilibili.com/player.html?isOutside=true&bvid=BV1UKpMenENE&p=1&danmaku=0&autoplay=1';
 const music = $('music'), musicBtn = $('musicBtn'), player = $('player'), playerScr = $('playerScr');
+function musicLoad(){
+  if(playerScr.firstChild) return;
+  const f = document.createElement('iframe'); f.title = 'Bilibili: Khalil Fong, Twenty Three'; f.allow = 'autoplay *; encrypted-media *; fullscreen *';
+  f.src = BILI_URL; playerScr.appendChild(f);
+}
 function musicOpen(on){
-  if(on && !playerScr.firstChild){
-    const f = document.createElement('iframe'); f.title = 'Bilibili: Khalil Fong, Twenty Three'; f.allow = 'autoplay *; encrypted-media *; fullscreen *';
-    f.src = BILI_URL; playerScr.appendChild(f);
-  }
+  if(on) musicLoad();
   music.classList.toggle('open', on); musicBtn.setAttribute('aria-expanded', on);
 }
 musicBtn.addEventListener('click', () => musicOpen(!music.classList.contains('open')));
@@ -83,6 +85,18 @@ addEventListener('pointerdown', e => { if(!music.contains(e.target)) musicOpen(f
 addEventListener('wheel', () => musicOpen(false), {passive:true, capture:true});      // walking folds it away, so it never covers a paper
 addEventListener('keydown', e => { if(/^(Arrow|Escape)/.test(e.key)) musicOpen(false); }, true);
 addEventListener('blur', () => setTimeout(() => { if(player.contains(document.activeElement)) document.activeElement.blur(); }, 200));   // keep the arrow keys working after a click in the player
+/* Coming from another page of this site, the song starts by itself, folded away. Browsers allow sound only after a
+   click or key press on the site; one that does not count the click on the menu gets the song at the first click or
+   key press here, because loading it earlier would play it muted. A direct visit, reload or "back" stays silent. */
+(function musicAuto(){
+  const w = PHONE ? parent : window, from = w.document.referrer, nav = w.performance.getEntriesByType('navigation')[0];
+  if(!from || new URL(from).origin !== location.origin || (nav && nav.type !== 'navigate')) return;
+  const active = () => [w, window].some(x => x.navigator.userActivation && x.navigator.userActivation.hasBeenActive);
+  if(active()){ musicLoad(); return; }
+  const evs = ['click','keydown','touchend'];
+  const go = () => { if(navigator.userActivation && !active()) return; evs.forEach(e => removeEventListener(e, go, true)); musicLoad(); };
+  evs.forEach(e => addEventListener(e, go, true));
+})();
 
 themeBtn.addEventListener('click', () => { html.dataset.theme = isDark() ? 'light' : 'dark'; try{ localStorage.setItem('theme', html.dataset.theme); }catch(e){} readColors(); });
 mqDark.addEventListener('change', readColors);
