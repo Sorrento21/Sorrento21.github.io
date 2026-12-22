@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-22",
+    "html": "🎉 Our paper <strong>SonicFit: Full-Body Pose Tracking for Fitness Exercise Using Active Acoustic and Inertial Sensing on a Single Commercial Smartwatch</strong> was accepted to <strong>CHI 2027</strong>."
+  },
+  {
     "date": "2026-08-26",
     "html": "🎉 Our dataset paper <strong>SoniSpeech: A Large-Scale Open-Vocabulary Tri-Modal Dataset for Wearable Silent Speech Interfaces</strong> was accepted to <strong>Interspeech 2026</strong>. The dataset is available on <a href=\"https://ecommons.cornell.edu/entities/publication/6328648d-caa4-4314-9655-449c59e47918\" target=\"_blank\" rel=\"noopener\">Cornell eCommons</a>."
   },
