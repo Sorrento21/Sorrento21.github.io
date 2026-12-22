@@ -38,6 +38,13 @@ eleventyComputed:
                 </figure>
                 {%- endif %}
 
+                {%- for l in project.links %}{% if l.url and l.label == "Video" and "youtube.com/embed" in l.url %}
+                <figure class="paper-video">
+                    <div class="frame"><iframe src="{{ l.url }}" title="{{ project.title }} — video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+                    <figcaption>{{ project.title }} — video</figcaption>
+                </figure>
+                {%- endif %}{% endfor %}
+
                 <section class="paper-body">
                     <h2 class="label">About</h2>
                     {%- if project.description %}
