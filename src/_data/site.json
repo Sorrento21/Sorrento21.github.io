@@ -10,6 +10,10 @@
       "url": "publications.html"
     },
     {
+      "label": "GALLERY",
+      "url": "gallery.html"
+    },
+    {
       "label": "CV",
       "url": "docs/Jiacheng_Liu_CV.pdf",
       "external": true

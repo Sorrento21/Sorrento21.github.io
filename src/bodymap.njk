@@ -1,0 +1,18 @@
+---
+# Disabled: the body map page is kept in the repo but no longer built or linked.
+# To bring it back, give it a permalink (/gallery.html is now the research walk,
+# see gallery.njk) and a nav entry in src/_data/site.json.
+layout: layouts/base.njk
+permalink: false
+shellPath: personal-site/gallery
+currentPage: gallery.html
+title: Gallery
+wide: true
+description: "A body map of Jiacheng Liu's wearable-sensing research — which device sits where, and the paper behind it."
+---
+{%- from "partials/macros.njk" import cmd %}
+
+{{ cmd("./bodymap --interactive", "where my research sits on the body") }}
+            <div class="out">
+{% include "partials/bodymap.njk" %}
+            </div>

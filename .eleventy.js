@@ -118,6 +118,9 @@ module.exports = function (eleventyConfig) {
     }))
   );
 
+  // JSON safe to place inside a <script> element.
+  eleventyConfig.addFilter("jsonData", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
+
   // Zero-padded index for the list gutters.
   eleventyConfig.addFilter("pad", (n) => String(n).padStart(2, "0"));
 

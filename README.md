@@ -70,7 +70,8 @@ website/
 │   │   ├── updates.json       ·  "Updates" news feed on the home page
 │   │   ├── research.json      ·  THE PAPERS — home page, Publications page, /papers/*
 │   │   ├── other_projects.json·  design/course projects — home page grid + /projects/*
-│   │   └── gallery.json        ·  the Gallery page (paintings, cocktails)
+│   │   └── gallery.json        ·  artwork tiles on the home page (paintings, cocktails)
+│   │   ├── walk.json          ·  which papers hang in the Gallery walk, per device, in order
 │   ├── _includes/
 │   │   ├── layouts/base.njk    ·  the terminal window shell (<head>, title bar, footer, lightbox)
 │   │   └── partials/
@@ -80,7 +81,8 @@ website/
 │   ├── publications.njk        ·  → /publications.html  (grouped by year)
 │   ├── paper.njk               ·  → /papers/<slug>.html   (one per research.json entry)
 │   ├── project.njk             ·  → /projects/<slug>.html (one per other_projects.json entry)
-│   ├── gallery.njk             ·  → /gallery.html
+│   ├── gallery.njk             ·  → /gallery.html  (research walk; own js/gallery.js + styles/gallery.css)
+│   ├── bodymap.njk             ·  old body map page, not built (permalink: false)
 │   ├── contact.njk             ·  → /contact.html
 │   ├── images/  docs/  styles/  js/   ← static assets, copied through untouched
 ├── .eleventy.js                ·  build config
@@ -184,9 +186,18 @@ Edit `src/_data/updates.json` — newest first:
 `src/_data/gallery.json` is unchanged: rows of images; each row keeps the number
 of columns you author it with.
 
-### Put a device on the body map
+### Hang a paper in the Gallery walk
 
-The Gallery page opens with an interactive figure: every device my papers put on
+Add its slug to the right device in `src/_data/walk.json` (`phone`, `glasses`,
+`watch`). Title, figure and abstract come from `research.json`. The short name
+and gesture live at the top of `src/js/gallery.js` (`SHORT`, `ZONES`).
+
+On phones the page shows itself in an iframe (`/gallery.html?stage`) that is always
+landscape; its styles are the `html.is-phone` rules at the end of `gallery.css`.
+
+### Put a device on the body map (page currently disabled)
+
+The body map page is an interactive figure: every device my papers put on
 the body is a hotspot, and clicking one lists the papers behind it. It is driven
 by `src/_data/body.json`:
 

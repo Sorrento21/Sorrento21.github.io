@@ -1,0 +1,15 @@
+{
+  "phone": [
+    "remote-physiology-skin-tones",
+    "ppg-as-a-bridge"
+  ],
+  "glasses": [
+    "revoice",
+    "sonispeech",
+    "sonigan"
+  ],
+  "watch": [
+    "sonicfit",
+    "reliable-ppg-authentication"
+  ]
+}
